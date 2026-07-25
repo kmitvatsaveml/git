@@ -1,0 +1,2545 @@
+%=====================================================================
+%  GIT : ZERO TO HERO -- COMPLETE STUDY NOTES
+%  A structured, English-language reference built from a full Git
+%  masterclass, extended with the topics the class did not cover.
+%=====================================================================
+\documentclass[11pt,a4paper]{report}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{amssymb}
+\usepackage[hidelinks,colorlinks=true,linkcolor=NavyDark,urlcolor=NavyDark]{hyperref}
+
+%---------------------------------------------------------------- colours
+\definecolor{NavyDark}{HTML}{1F3A53}
+\definecolor{GitOrange}{HTML}{F05033}
+\definecolor{SoftGrey}{HTML}{F4F5F7}
+\definecolor{CodeBg}{HTML}{F7F7F9}
+\definecolor{KeyYellow}{HTML}{FFF6D6}
+\definecolor{KeyBorder}{HTML}{C8951A}
+\definecolor{WarnRed}{HTML}{B3261E}
+\definecolor{WarnBg}{HTML}{FDECEA}
+\definecolor{IntBlue}{HTML}{0B5FA5}
+\definecolor{IntBg}{HTML}{E8F1FB}
+\definecolor{GapPurple}{HTML}{6A3FA0}
+\definecolor{GapBg}{HTML}{F2ECFA}
+\definecolor{TipGreen}{HTML}{1B7F45}
+\definecolor{TipBg}{HTML}{E9F6EE}
+
+%---------------------------------------------------------------- headers
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small\textsc{Git -- Complete Study Notes}}
+\fancyhead[R]{\small\thepage}
+
+%---------------------------------------------------------------- titles
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{NavyDark}}
+  {\normalsize\color{GitOrange}\MakeUppercase{\chaptertitlename}\ \thechapter}
+  {8pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-20pt}{25pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{NavyDark}}{\thesection}{0.8em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{NavyDark!85}}{\thesubsection}{0.7em}{}
+
+%---------------------------------------------------------------- listings
+\lstdefinestyle{shell}{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{CodeBg},
+  frame=leftline,
+  framerule=2pt,
+  rulecolor=\color{GitOrange},
+  framesep=8pt,
+  xleftmargin=10pt,
+  breaklines=true,
+  breakatwhitespace=false,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+  literate={->}{{$\rightarrow$}}2 {<-}{{$\leftarrow$}}2,
+  commentstyle=\color{TipGreen}\itshape,
+  morecomment=[l]{\#},
+}
+\lstset{style=shell}
+
+\newcommand{\cmd}[1]{\texttt{\small #1}}
+
+%---------------------------------------------------------------- boxes
+\newtcolorbox{keypoint}[1][Make a Note of This Point]{
+  enhanced, breakable,
+  colback=KeyYellow, colframe=KeyBorder,
+  coltitle=white, fonttitle=\bfseries\small,
+  title={\faKeyIcon #1},
+  boxrule=0.9pt, arc=2pt, left=8pt, right=8pt, top=6pt, bottom=6pt}
+
+\newcommand{\faKeyIcon}{}
+
+\newtcolorbox{warnbox}[1][Common Mistake / Danger]{
+  enhanced, breakable,
+  colback=WarnBg, colframe=WarnRed,
+  coltitle=white, fonttitle=\bfseries\small,
+  title={#1},
+  boxrule=0.9pt, arc=2pt, left=8pt, right=8pt, top=6pt, bottom=6pt}
+
+\newtcolorbox{interview}[1][Interview Question]{
+  enhanced, breakable,
+  colback=IntBg, colframe=IntBlue,
+  coltitle=white, fonttitle=\bfseries\small,
+  title={#1},
+  boxrule=0.9pt, arc=2pt, left=8pt, right=8pt, top=6pt, bottom=6pt}
+
+\newtcolorbox{gapbox}[1][Not Covered in Class -- But You Must Know It]{
+  enhanced, breakable,
+  colback=GapBg, colframe=GapPurple,
+  coltitle=white, fonttitle=\bfseries\small,
+  title={#1},
+  boxrule=0.9pt, arc=2pt, left=8pt, right=8pt, top=6pt, bottom=6pt}
+
+\newtcolorbox{tipbox}[1][Best Practice]{
+  enhanced, breakable,
+  colback=TipBg, colframe=TipGreen,
+  coltitle=white, fonttitle=\bfseries\small,
+  title={#1},
+  boxrule=0.9pt, arc=2pt, left=8pt, right=8pt, top=6pt, bottom=6pt}
+
+\newtcolorbox{diagram}[1][]{
+  enhanced, breakable,
+  colback=SoftGrey, colframe=NavyDark!40,
+  boxrule=0.6pt, arc=2pt, left=8pt, right=8pt, top=6pt, bottom=6pt, #1}
+
+\setlist[itemize]{topsep=3pt,itemsep=2pt,parsep=0pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,parsep=0pt,leftmargin=1.6em}
+
+%=====================================================================
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{2.5cm}
+{\Huge\bfseries\color{NavyDark} GIT\par}
+\vspace{0.4cm}
+{\LARGE\color{GitOrange} Zero to Hero\par}
+\vspace{1.2cm}
+{\Large\bfseries Complete Study \& Interview Notes\par}
+\vspace{0.6cm}
+\rule{0.75\textwidth}{1.2pt}\par
+\vspace{0.8cm}
+{\large
+Source Code Management $\cdot$ Branching $\cdot$ Merging \\[4pt]
+Undoing Changes $\cdot$ Remote Repositories $\cdot$ Collaboration\par}
+\vspace{2.2cm}
+\begin{minipage}{0.8\textwidth}
+\small\itshape
+These notes follow a complete Git masterclass end to end, restated in clear
+English, and then deliberately extended with the important topics the class
+did not reach --- forking, pull requests, rebase, tags, reflog, SSH
+authentication, branching strategies and more. Every point the instructor
+marked as ``make a note of this'' has been captured in a highlighted box.
+\end{minipage}
+\vfill
+{\small Compiled reference edition}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+%=====================================================================
+\chapter{How to Use These Notes}
+
+Git is one of those tools where a handful of concepts explain almost every
+command. If you understand \textbf{the four areas}, \textbf{the commit
+object}, and \textbf{what a branch really is}, then ninety percent of the
+commands stop being magic and start being obvious.
+
+These notes are therefore concept-first. Commands are introduced only after
+the idea behind them is clear.
+
+\section*{Legend of the boxes}
+
+\begin{keypoint}
+A point the instructor explicitly asked you to write down. These are the
+sentences that get repeated in interviews almost word for word.
+\end{keypoint}
+
+\begin{interview}
+A question that is commonly asked, together with the answer you should be
+able to give without hesitating.
+\end{interview}
+
+\begin{warnbox}
+A trap. Something that either destroys work or creates conflicts for your
+whole team.
+\end{warnbox}
+
+\begin{gapbox}
+A topic the course did not cover (or only touched) that you genuinely need
+in a real job. \textbf{Fork}, \textbf{pull requests}, \textbf{rebase},
+\textbf{tags}, \textbf{reflog} and \textbf{SSH keys} all live in these
+boxes.
+\end{gapbox}
+
+\begin{tipbox}
+How professionals actually work, as opposed to what merely works.
+\end{tipbox}
+
+%=====================================================================
+\chapter{Foundations}
+
+\section{What Git Actually Is}
+
+Git is a \textbf{distributed version control system} (VCS), also described
+as a \textbf{Source Code Management} (SCM) tool. Three words matter here:
+
+\begin{itemize}
+  \item \textbf{Version control} --- it records the history of your files
+        so any past state can be recovered.
+  \item \textbf{Distributed} --- every developer has a \emph{complete} copy
+        of the repository and its full history on their own machine. You can
+        commit, branch, and view history with no network connection.
+  \item \textbf{Source code management} --- it coordinates many people
+        editing the same project without overwriting each other.
+\end{itemize}
+
+\begin{keypoint}[Git is not GitHub]
+\textbf{Git} is the technology --- a program installed on your laptop.
+\textbf{GitHub, GitLab, Bitbucket and AWS CodeCommit} are
+\emph{remote repository service providers} --- websites that host a copy of
+your repository so a team can share it.
+
+Once you know Git, you can use any of them. Learning ``GitHub'' is not a
+separate skill; it is Git plus a web interface.
+\end{keypoint}
+
+\subsection{Why you need it, in one sentence}
+
+So that if a file is deleted, broken, or changed by mistake, you can go back
+to any earlier working version --- and so that ten people can work on the
+same project at once without stepping on each other.
+
+\begin{keypoint}
+If Git is \textbf{not tracking} a file, there is nothing to recover. Version
+control protects only what you have explicitly committed. Creating a file
+does not put it under Git's protection; committing it does.
+\end{keypoint}
+
+\section{Installing and Verifying Git}
+
+On Windows, installing \textbf{Git Bash} installs Git itself. Verify with:
+
+\begin{lstlisting}
+git             # prints the usage help if Git is installed
+git --version   # e.g. git version 2.45.1
+git -v          # short form of the same thing
+\end{lstlisting}
+
+Any version number is fine. You do not need to match anyone else's version
+to follow along.
+
+\section{Telling Git Who You Are (Mandatory)}
+
+Before you can create a single commit, Git must know your name and email.
+This is because every commit permanently records its author.
+
+\begin{lstlisting}
+git config --global user.name  "Jatin"
+git config --global user.email "jatin@example.com"
+\end{lstlisting}
+
+\begin{keypoint}
+If \cmd{user.name} and \cmd{user.email} are not configured, \textbf{you can
+never commit}, which means you can never track anything. This is the very
+first thing to do on a new machine.
+\end{keypoint}
+
+Notes on this:
+
+\begin{itemize}
+  \item The email does \textbf{not} have to be your GitHub or GitLab email.
+        Any email works. (It only matters if you want your commits linked to
+        your GitHub profile.)
+  \item On an office laptop you may not have permission to change these.
+        That is fine --- leave whatever the company has configured.
+\end{itemize}
+
+\subsection{The three configuration levels}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Level} & \textbf{Flag} & \textbf{Stored in} \\
+\midrule
+System  & \cmd{--system} & installation directory (all users) \\
+Global  & \cmd{--global} & your home directory, \cmd{\textasciitilde/.gitconfig} \\
+Local   & \cmd{--local} (default) & the repository's \cmd{.git/config} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Local overrides global, which overrides system. Useful when you want a
+work email in one repository and a personal email everywhere else.
+
+\begin{lstlisting}
+git config --list                # show everything currently in effect
+git config --global --list       # only the global file
+git config user.email            # read a single value
+\end{lstlisting}
+
+\begin{gapbox}[Not covered: aliases]
+Aliases save an enormous amount of typing over a career:
+\begin{lstlisting}
+git config --global alias.st  status
+git config --global alias.co  checkout
+git config --global alias.br  branch
+git config --global alias.lg  "log --oneline --graph --decorate --all"
+# now: git st, git lg, ...
+\end{lstlisting}
+\end{gapbox}
+
+\section{The Mental Model: Four Areas}
+
+Almost every Git command moves information between four places. Learn this
+diagram and the commands explain themselves.
+
+\begin{diagram}
+\small
+\begin{verbatim}
+  WORKING DIRECTORY        STAGING AREA          LOCAL REPOSITORY      REMOTE REPOSITORY
+  (a.k.a. non-staging      (a.k.a. index         (the .git folder)     (GitHub / GitLab /
+   area, working tree)      or cache)                                   Bitbucket)
+
+      your files    --->      snapshot     --->     commit objects  --->   shared copy
+                   git add                git commit              git push
+      <---------------------------------------------------------------
+                              git pull  /  git fetch + git merge
+\end{verbatim}
+\end{diagram}
+
+\begin{keypoint}[The single most repeated sentence in the course]
+\textbf{Whenever you create a file, modify a file, or delete a file, that
+information is always in the NON-STAGING AREA first.}
+
+Git is not tracking it, and in most cases Git is not even aware of it.
+\end{keypoint}
+
+\subsection{The four states of a file}
+
+\begin{center}
+\begin{tabular}{@{}p{2.6cm}p{4.4cm}p{7.2cm}@{}}
+\toprule
+\textbf{State} & \textbf{Where it lives} & \textbf{Meaning} \\
+\midrule
+Untracked & Working directory & Git has never seen this file. Shown in
+\textcolor{WarnRed}{red} by \cmd{git status}. Delete it and it is gone forever. \\
+Modified & Working directory & A tracked file whose content changed since the
+last commit. Also shown in \textcolor{WarnRed}{red}. \\
+Staged & Staging area & Its content has been captured and is queued for the
+next commit. Shown in \textcolor{TipGreen}{green}. Git is now \emph{aware} of
+it but still not \emph{tracking} it. \\
+Committed & Local repository & Safely stored in a commit object. This is the
+only state from which recovery is possible. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{keypoint}[Aware vs. Tracking --- a distinction people get wrong]
+\begin{itemize}
+  \item After \cmd{git add}, Git is \textbf{aware} of the file's content.
+        It is \emph{not} tracking it.
+  \item Only after \cmd{git commit} does Git actually \textbf{track} the
+        file and start versioning it.
+\end{itemize}
+Say this precisely in an interview and you will stand out.
+\end{keypoint}
+
+\subsection{Red vs. green in \texttt{git status}}
+
+\begin{itemize}
+  \item \textcolor{WarnRed}{\textbf{Red}} = the change exists only in the
+        working directory. If you delete the file now, it is unrecoverable.
+        Git is issuing you a warning.
+  \item \textcolor{TipGreen}{\textbf{Green}} = the change has been staged.
+        Git has captured the content and is one \cmd{commit} away from
+        protecting it.
+\end{itemize}
+
+%=====================================================================
+\chapter{Creating a Repository: \texttt{git init}}
+
+\section{The command}
+
+\begin{lstlisting}
+cd my-app          # go INTO the project folder you want to track
+git init           # creates a local Git repository
+\end{lstlisting}
+
+\cmd{init} is short for \textbf{initialisation}. It is two words:
+\cmd{git} \cmd{init}, not \cmd{gitinit}.
+
+\begin{keypoint}
+\cmd{git init} creates a hidden folder called \textbf{\texttt{.git}} inside
+your project. That \cmd{.git} folder \emph{is} your local repository ---
+every commit, branch, and piece of history lives inside it.
+
+Because the name starts with a dot, it is a \textbf{hidden} folder. To see
+it on the terminal you need:
+\begin{lstlisting}
+ls -a      # show hidden entries
+ls -al     # show hidden entries with details
+\end{lstlisting}
+\end{keypoint}
+
+\section{Naming the default branch}
+
+By default the first branch is called \texttt{master}. To choose a different
+name at creation time:
+
+\begin{lstlisting}
+git init --initial-branch=main
+git init -b main                  # short form
+\end{lstlisting}
+
+The letter \texttt{b} must be lowercase. Common choices in industry are
+\texttt{master} and \texttt{main}.
+
+\begin{keypoint}[When does a branch actually get created?]
+Running \cmd{git init} does \textbf{not} create the branch. It only decides
+what the branch will be \emph{called}.
+
+\textbf{A branch comes into existence only when you make your first commit.}
+Branches are always associated with commits. Before the first commit,
+\cmd{git branch} prints nothing at all.
+\end{keypoint}
+
+\section{Deleting a local repository}
+
+If you created a repository in the wrong folder:
+
+\begin{lstlisting}
+rm -rf .git/
+\end{lstlisting}
+
+\begin{itemize}
+  \item \cmd{rm -rf} is used because \cmd{.git} is a non-empty directory.
+  \item \cmd{rmdir} will \emph{not} work --- \cmd{rmdir} only removes empty
+        folders.
+  \item Deleting \cmd{.git} deletes all history. The files themselves stay,
+        but they become ordinary untracked files again.
+\end{itemize}
+
+\section{What is inside \texttt{.git}?}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Entry} & \textbf{Purpose} \\
+\midrule
+\cmd{objects/} & every commit, tree and file blob you have ever committed \\
+\cmd{refs/}    & pointers: branches (\cmd{refs/heads}), tags, remotes \\
+\cmd{HEAD}     & which branch/commit you are currently on \\
+\cmd{config}   & repository-local configuration \\
+\cmd{index}    & the staging area itself \\
+\cmd{hooks/}   & scripts that can run automatically on Git events \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{interview}[Where are your commits stored?]
+Inside the \cmd{.git} folder, in the \cmd{objects} directory. Each commit is
+stored as a compressed, encrypted-looking object whose filename is derived
+from its SHA-1 hash --- the first two characters of the hash become the
+folder name and the rest becomes the file name.
+\end{interview}
+
+\begin{warnbox}[Never edit files inside .git manually]
+The objects are compressed binary. If you open one in a text editor and save
+it, or delete it, that entire commit --- and the snapshot it holds --- is
+destroyed.
+\end{warnbox}
+
+\section{Never nest one repository inside another}
+
+\begin{warnbox}
+Do \textbf{not} run \cmd{git init} inside a folder that is already part of a
+Git repository.
+
+If \cmd{my-web-app/} is a repository, do \emph{not} also make
+\cmd{my-web-app/test-project/} a repository. Nested repositories cause
+serious problems when you later push and pull.
+\end{warnbox}
+
+The rule: create the repository at the \textbf{root of the project you want
+to track}, and nowhere else. Your workspace folder (the folder that merely
+\emph{contains} several projects) should never be a repository.
+
+\begin{gapbox}[The legitimate version of ``nesting'': submodules]
+There \emph{is} a supported way to embed one repository inside another ---
+\textbf{Git submodules} --- used when your project depends on another
+repository at a pinned commit.
+\begin{lstlisting}
+git submodule add https://github.com/user/library.git libs/library
+git submodule update --init --recursive
+\end{lstlisting}
+This is deliberate and tracked, unlike an accidental nested \cmd{.git}.
+\end{gapbox}
+
+%=====================================================================
+\chapter{Inspecting State: \texttt{git status}}
+
+\cmd{git status} answers one question: \emph{which files are in the
+non-staging area and which are in the staging area?}
+
+\begin{lstlisting}
+git status
+git status -v     # verbose : detailed output, shows the actual diff
+git status -s     # short   : one compact line per file
+\end{lstlisting}
+
+\begin{keypoint}
+\texttt{-v} stands for \textbf{verbose}, and verbose always means
+\emph{detailed output}. You will meet this same flag across many tools.
+\texttt{-s} stands for \textbf{short}.
+
+In day-to-day work plain \cmd{git status} is enough. The flags exist, and
+they can be asked about, but you rarely need them.
+\end{keypoint}
+
+\subsection{Reading the short format}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} \\
+\midrule
+\cmd{??} & untracked --- Git is not aware of this file \\
+\cmd{A}  & added --- new file staged \\
+\cmd{M}  & modified \\
+\cmd{D}  & deleted \\
+\cmd{R}  & renamed \\
+\cmd{MM} & staged, then modified again in the working directory \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Typical messages and what they mean}
+
+\begin{itemize}
+  \item \emph{``On branch master. No commits yet.''} --- repository created,
+        nothing committed, so the branch does not exist yet.
+  \item \emph{``Untracked files ... use git add to include''} --- Git is
+        telling you the file is unprotected and giving you the next command.
+  \item \emph{``nothing to commit, working tree clean''} --- every file in
+        the folder is currently tracked and unchanged since the last commit.
+\end{itemize}
+
+\begin{keypoint}[Git does not track empty folders]
+Git tracks \textbf{files}, not directories. An empty folder is completely
+invisible to Git --- \cmd{git status} will not even mention it.
+
+If you need an empty directory to exist in the repository, put a placeholder
+file inside it (the convention is a file named \cmd{.gitkeep}).
+\end{keypoint}
+
+%=====================================================================
+\chapter{Staging: \texttt{git add}}
+
+\begin{lstlisting}
+git add f1.txt                 # one file
+git add f1.txt f2.txt f3.txt   # several files
+git add .                      # everything in the current directory tree
+git add -u                     # only files Git ALREADY tracks (updates/deletes)
+git add -A                     # everything, everywhere in the repo
+\end{lstlisting}
+
+\begin{keypoint}[Interview definition of \texttt{git add}]
+\cmd{git add} is used to bring a file from the \textbf{non-staging area} to
+the \textbf{staging area}.
+
+More precisely: the \emph{information} about the file --- what was written,
+added, modified or deleted --- is captured into the staging area. The file
+itself does not move anywhere.
+\end{keypoint}
+
+\section{The dot, and why you should resist it}
+
+\cmd{git add .} means ``all files and all non-empty directories''.
+
+\begin{warnbox}[Avoid \texttt{git add .} as a habit]
+Never blindly bring every file into the staging area. Before staging a file,
+ask: \emph{does this file belong in this commit?}
+
+Rule of thumb: stage a file only when its code compiles and you have tested
+it. If there is a compilation error, fix it first, then stage.
+\end{warnbox}
+
+\section{Undoing a \texttt{git add} (unstaging)}
+
+\begin{lstlisting}
+git rm --cached f1.txt f2.txt f3.txt     # taught in the course
+git restore --staged f1.txt              # modern equivalent (Git 2.23+)
+git reset f1.txt                         # classic equivalent
+\end{lstlisting}
+
+\begin{interview}[How do you undo a \texttt{git add}?]
+\cmd{git rm --cached <file>} moves the file back from the staging area to
+the non-staging area. Most candidates do not know this one.
+
+Since Git 2.23 the clearer command is
+\cmd{git restore --staged <file>}; \cmd{git status} itself now suggests it.
+\end{interview}
+
+\begin{warnbox}
+\cmd{git rm --cached} on a file that is already \emph{committed} does
+something different: it stops tracking the file from that point onward
+(while leaving it on disk). On a newly added file it simply unstages. Know
+which situation you are in.
+\end{warnbox}
+
+\section{A warning you can ignore on Windows}
+
+\begin{lstlisting}
+warning: LF will be replaced by CRLF in f1.txt
+\end{lstlisting}
+
+This appears because Linux-style editors and Windows editors use different
+end-of-line characters. It is harmless. If you want to silence it:
+
+\begin{lstlisting}
+git config --global core.autocrlf true    # Windows
+git config --global core.autocrlf input   # macOS / Linux
+\end{lstlisting}
+
+%=====================================================================
+\chapter{Committing: \texttt{git commit}}
+
+\section{The basic forms}
+
+\begin{lstlisting}
+git commit                                  # opens an editor (vi/nano) for the message
+git commit -m "Created login page"          # message inline
+git commit -m "Subject" -m "Body details"   # subject + body
+\end{lstlisting}
+
+When the editor opens, lines starting with \texttt{\#} are comments and are
+ignored. To leave \cmd{vi}: press \texttt{Esc}, then type \cmd{:wq}
+(\textbf{w}rite, \textbf{q}uit) and press Enter.
+
+\begin{keypoint}[Only \texttt{commit} makes Git track a file]
+\cmd{git add} makes Git \emph{aware}. \cmd{git commit} makes Git
+\emph{track}. Until you commit, nothing is recoverable.
+\end{keypoint}
+
+\section{What a commit object actually contains}
+
+This is the heart of Git. When you commit, a \textbf{commit object} is
+created holding exactly four pieces of information:
+
+\begin{enumerate}
+  \item \textbf{Who} performed the commit --- from \cmd{user.name} and
+        \cmd{user.email}.
+  \item \textbf{When} the commit was performed --- taken from your system
+        clock.
+  \item \textbf{The commit message} --- what you passed with \cmd{-m}.
+  \item \textbf{A snapshot of the files in the staging area.}
+\end{enumerate}
+
+\begin{keypoint}[The snapshot -- the photograph analogy]
+Think of an evening out with friends. You take a photo. That single snap
+captures everything in the frame at that moment --- who was there, what
+everyone wore, what was on the table. Later, opening that photo lets you
+relive exactly that moment.
+
+A commit does the same thing to your \textbf{staging area}. The staging area
+is the camera frame; whatever is inside it at that instant is captured. To
+revisit that state later, you use the \textbf{commit ID}.
+\end{keypoint}
+
+\subsection{The commit ID (SHA-1)}
+
+\begin{keypoint}
+The snapshot is produced using an encryption/hashing technique called
+\textbf{SHA-1} --- \textbf{Secure Hashing Algorithm 1}.
+
+The content of the staged files is converted into a
+\textbf{40-character alphanumeric} value. That value is the
+\textbf{commit ID} (also called the commit hash).
+\end{keypoint}
+
+You rarely type all 40 characters --- the first 7 are usually unique enough:
+
+\begin{lstlisting}
+git log --oneline
+# ec9b6a1  Created login feature
+git show ec9b6a1
+\end{lstlisting}
+
+\subsection{Commits form a chain}
+
+\begin{keypoint}
+The first commit stands alone. \textbf{Every commit after that is created
+with the previous commit as its reference (its parent).}
+
+So $C2 = C1 + \Delta$ (delta = what you newly added). If $C1$ contained
+\cmd{index.html} and $C2$ adds \cmd{f1.txt}, then $C2$ effectively contains
+\emph{both} files.
+
+This is why, in every Git diagram you see online, the arrows point
+\textbf{backwards} --- from a commit to its \emph{previous} commit. They
+never point forward.
+\end{keypoint}
+
+\begin{diagram}
+\small
+\begin{verbatim}
+        C1  <-------  C2  <-------  C3          (arrows point to the PARENT)
+        |             |             |
+     index.html   index.html    index.html
+                  f1.txt        f1.txt
+                                f2.txt
+                                              ^
+                                            HEAD
+\end{verbatim}
+\end{diagram}
+
+\section{HEAD}
+
+\begin{keypoint}
+\textbf{HEAD is a pointer to the latest commit} on your current branch.
+
+It normally follows the newest commit automatically, but \textbf{you can
+always change the position of HEAD} --- with \cmd{git checkout},
+\cmd{git switch}, or \cmd{git reset}.
+\end{keypoint}
+
+Useful shorthand:
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Reference} & \textbf{Means} \\
+\midrule
+\cmd{HEAD}    & current commit \\
+\cmd{HEAD\textasciitilde 1} or \cmd{HEAD\^{}} & one commit before HEAD \\
+\cmd{HEAD\textasciitilde 3} & three commits before HEAD \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{\texttt{git commit -a} --- skipping the add step}
+
+\cmd{git commit -a} means: \emph{automatically stage all changes to
+\textbf{tracked} files, then commit them.}
+
+\begin{lstlisting}
+git commit -a -m "Updated login page"
+\end{lstlisting}
+
+is exactly equivalent to:
+
+\begin{lstlisting}
+git add -u
+git commit -m "Updated login page"
+\end{lstlisting}
+
+\subsection{Example 1 --- existing (tracked) file}
+
+\cmd{login.html} is already in Git. You modify it. Then:
+
+\begin{lstlisting}
+git commit -a -m "Updated login page"
+\end{lstlisting}
+
+Git stages the modification and commits it. Works.
+
+\subsection{Example 2 --- new (untracked) file}
+
+You create \cmd{signup.html}. Git has never seen this file. If you run:
+
+\begin{lstlisting}
+git commit -a -m "Added signup page"
+\end{lstlisting}
+
+Git replies:
+
+\begin{lstlisting}
+nothing added to commit but untracked files present
+\end{lstlisting}
+
+You must first do:
+
+\begin{lstlisting}
+git add signup.html
+git commit -m "Added signup page"
+\end{lstlisting}
+
+\begin{center}
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{Situation} & \textbf{Does \texttt{git commit -a} work?} \\
+\midrule
+Modify an existing tracked file & Yes \\
+Delete a tracked file           & Yes \\
+Add a brand-new file            & No --- \cmd{git add} is required first \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{keypoint}
+\cmd{git commit -a} lets you skip \cmd{git add} \textbf{only for files Git
+is already tracking}. New files must always be added with \cmd{git add} at
+least once before they can be committed.
+
+The combined shorthand is \cmd{git commit -am "message"}.
+\end{keypoint}
+
+\section{\texttt{--amend} --- editing the last commit}
+
+You committed, then realised something was missing. You do \emph{not} want a
+new commit; you want the change folded into the existing one.
+
+\begin{lstlisting}
+git add temp.txt
+git commit --amend                 # opens editor, lets you change the message too
+git commit --amend --no-edit       # keep the existing message unchanged
+git commit --amend -m "New message"
+\end{lstlisting}
+
+\begin{interview}[If you have already committed a file and want to modify that commit, how do you do it?]
+\cmd{git commit --amend}. Stage the extra changes first; they are merged
+into the most recent commit instead of creating a new one. Add
+\cmd{--no-edit} if the commit message should stay the same.
+\end{interview}
+
+\begin{warnbox}
+\cmd{--amend} rewrites history: the amended commit gets a brand-new commit
+ID. Never amend a commit you have already pushed to a shared branch --- your
+teammates' history will diverge from yours.
+\end{warnbox}
+
+\section{\texttt{-s} --- signing off a commit}
+
+\begin{lstlisting}
+git commit -s -m "Feature completed and tested"
+\end{lstlisting}
+
+This appends a \cmd{Signed-off-by: Name <email>} line. It is used as a
+formal sign-off: the code is written, reviewed by a senior or peer, tests
+pass, and the sprint task is complete. In \cmd{git log} you then see an
+extra line showing who signed off.
+
+Note the lowercase \cmd{-s}. Uppercase \cmd{-S} is different --- it means
+cryptographically GPG-sign the commit.
+
+\section{\texttt{--allow-empty} --- the empty commit}
+
+An empty commit is a commit that contains \emph{no file changes}.
+
+\begin{lstlisting}
+git commit --allow-empty -m "Trigger deployment"
+\end{lstlisting}
+
+\subsection{Why would anyone want that?}
+
+\begin{enumerate}
+  \item \textbf{Trigger a CI/CD pipeline} (most common). Jenkins, GitHub
+        Actions and GitLab CI start a build whenever a new commit arrives.
+        To re-run the pipeline without touching code:
+\begin{lstlisting}
+git commit --allow-empty -m "Re-run CI"
+git push
+\end{lstlisting}
+  \item \textbf{Mark an important event} in the project history:
+\begin{lstlisting}
+git commit --allow-empty -m "Start Phase 2 development"
+\end{lstlisting}
+  \item \textbf{Trigger a deployment} on platforms that deploy on every push:
+\begin{lstlisting}
+git commit --allow-empty -m "Trigger production deployment"
+git push
+\end{lstlisting}
+  \item \textbf{Record metadata or a checkpoint} --- e.g. ``a database
+        migration was performed manually'' --- without changing any files.
+\end{enumerate}
+
+\subsection{Demonstration}
+
+With a clean tree, \cmd{git status} says \emph{nothing to commit, working
+tree clean}, and a normal \cmd{git commit -m "Test"} refuses. But:
+
+\begin{lstlisting}
+git commit --allow-empty -m "Test empty commit"
+\end{lstlisting}
+
+creates a new commit successfully, even though no files changed.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Command} & \textbf{Result} \\
+\midrule
+\cmd{git commit -m "msg"} & commits staged file changes \\
+\cmd{git commit --allow-empty -m "msg"} & creates a commit even with no file changes \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{interview}[Can you create an empty commit in Git?]
+Yes --- \cmd{git commit --allow-empty -m "message"}. Ninety percent of
+candidates do not know this is possible. The purpose is mainly to
+\textbf{trigger an automated pipeline}, mark a milestone, or record an event
+in history without modifying project files. Apart from those reasons, do not
+create empty commits.
+\end{interview}
+
+\section{Writing a professional commit message}
+
+\begin{tipbox}
+Treat a commit message like an email: it has a \textbf{subject} and a
+\textbf{body}.
+\begin{lstlisting}
+git commit -m "Created login feature" \
+           -m "Created the boilerplate code for the login page."
+\end{lstlisting}
+The first \cmd{-m} is the subject, the second is the body.
+\end{tipbox}
+
+Practical conventions:
+
+\begin{itemize}
+  \item Subject in the imperative mood, under $\sim$50 characters:
+        \emph{``Add OTP login''}, not \emph{``Added OTP login stuff''}.
+  \item Blank line, then a body explaining \emph{why}, not \emph{what}.
+  \item Agree on searchable keywords with your team ---
+        \texttt{bug fix}, \texttt{hot fix}, \texttt{quick fix},
+        \texttt{modified}, \texttt{added}. This makes
+        \cmd{git log --grep} genuinely powerful later.
+\end{itemize}
+
+\begin{gapbox}[Not covered: Conventional Commits]
+Most modern teams use a machine-readable format:
+\begin{lstlisting}
+feat(auth): add OTP login
+fix(cart): correct total when coupon applied
+docs: update README setup steps
+refactor(api): extract validation helper
+test: add negative cases for login
+chore(deps): bump selenium to 4.20
+\end{lstlisting}
+Tools then auto-generate changelogs and version numbers from these prefixes.
+\end{gapbox}
+
+%=====================================================================
+\chapter{History: \texttt{git log}}
+
+\begin{interview}[What is the purpose of \texttt{git log}?]
+\cmd{git log} shows the list of all commits that have happened on the
+repository / current branch --- commit ID, author, timestamp and message.
+\end{interview}
+
+\section{Controlling how much you see}
+
+\begin{lstlisting}
+git log                    # everything
+git log -n 2               # only the last 2 commits
+git log -3                 # same idea, shorter
+git log --oneline          # one compact line per commit
+git log -p                 # show the actual patch (what changed) per commit
+git log --stat             # files changed + insertion/deletion counts
+\end{lstlisting}
+
+\cmd{git log -p} is how you verify what a commit really contained, rather
+than trusting the message.
+
+\section{The \texttt{--pretty} family}
+
+\begin{lstlisting}
+git log --pretty=short     # commit id, author, message  (no timestamp)
+git log --pretty=full      # adds the committer
+git log --pretty=fuller    # adds author date AND commit date
+git log --pretty=oneline   # full hash + message on one line
+\end{lstlisting}
+
+\subsection{Custom formats}
+
+\begin{lstlisting}
+git log --pretty=format:"%H"
+git log --pretty=format:"%H %s"
+git log --pretty=format:"%H %s %an"
+git log --pretty=format:"%H %s %an %ae"
+\end{lstlisting}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Placeholder} & \textbf{Meaning} \\
+\midrule
+\texttt{\%H} & full commit hash \quad (\texttt{\%h} = abbreviated) \\
+\texttt{\%s} & subject / commit message \\
+\texttt{\%an} & author name \\
+\texttt{\%ae} & author email \\
+\texttt{\%ad} & author date \quad (\texttt{\%ar} = relative, ``3 days ago'') \\
+\texttt{\%d} & ref names (branch/tag decorations) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Filtering by time}
+
+\begin{interview}[How do you see the commits of the last one week?]
+\begin{lstlisting}
+git log --since="1 week ago"
+\end{lstlisting}
+You cannot use \cmd{git log -n 7} for this --- that gives seven commits, not
+seven days, and there could be any number of commits in a week.
+\end{interview}
+
+\begin{lstlisting}
+git log --since="yesterday"
+git log --since="1 month ago"
+git log --since="2024-04-05" --until="2024-05-30"
+git log --after="2024-04-05" --before="2024-05-30"   # synonyms
+\end{lstlisting}
+
+The date format is \texttt{YYYY-MM-DD}. Relative expressions
+(\texttt{yesterday}, \texttt{2 days ago}, \texttt{1 month ago}) also work.
+
+\section{Filtering by author and by message}
+
+\begin{lstlisting}
+git log --author="Jatin"        # only commits by that person
+git log --grep="modified"       # only commits whose MESSAGE matches
+git log -S"functionName"        # commits where that CODE string appeared/disappeared
+\end{lstlisting}
+
+\begin{keypoint}
+\cmd{--grep} searches the \textbf{commit message}, exactly like the Linux
+\cmd{grep} pattern-matching command.
+
+This is why agreeing on keywords (\texttt{bug fix}, \texttt{hot fix},
+\texttt{quick fix}) with your team pays off --- finding the commit that
+fixed a defect becomes instant.
+\end{keypoint}
+
+\begin{gapbox}[Not covered: visualising the graph]
+The single most useful log command in real work:
+\begin{lstlisting}
+git log --oneline --graph --decorate --all
+\end{lstlisting}
+It draws the branch/merge topology as ASCII art, which makes divergence and
+merges immediately obvious.
+\end{gapbox}
+
+%=====================================================================
+\chapter{Seeing Differences: \texttt{git diff} and \texttt{git show}}
+
+\begin{gapbox}[Barely covered in class, used constantly in real work]
+\begin{lstlisting}
+git diff                    # working directory  vs  staging area
+git diff --staged           # staging area       vs  last commit
+git diff --cached           # identical to --staged
+git diff HEAD               # working directory  vs  last commit
+git diff main feature-1     # difference between two branches
+git diff abc123 def456      # difference between two commits
+git diff -- path/to/file    # restrict to one file
+
+git show                    # the full content of the last commit
+git show <commit-id>        # the full content of any commit
+git show <commit>:<file>    # a file exactly as it was at that commit
+\end{lstlisting}
+Reading a diff before staging is the habit that separates careful engineers
+from careless ones.
+\end{gapbox}
+
+%=====================================================================
+\chapter{Ignoring Files: \texttt{.gitignore}}
+
+\section{Purpose}
+
+A \cmd{.gitignore} file lists patterns of files and folders that Git should
+\textbf{never} track --- for everyone who works on the repository, not just
+for you.
+
+\begin{keypoint}[The rule for what to ignore]
+Git should track \textbf{only the code you wrote by hand}.
+
+Anything that is \textbf{auto-generated} must be ignored, because you can
+regenerate it at any time simply by running the project again. There is no
+value in versioning it.
+\end{keypoint}
+
+Typical things to ignore:
+
+\begin{itemize}
+  \item test reports and logs
+  \item screenshots captured on test failure
+  \item compiled output --- \cmd{*.class}, \cmd{target/}, \cmd{build/},
+        \cmd{bin/}
+  \item packaged artifacts --- \cmd{*.jar}, \cmd{*.war}
+  \item dependency folders --- \cmd{node\_modules/}
+  \item IDE settings --- \cmd{.idea/}, \cmd{.vscode/}, \cmd{*.iml}
+  \item \textbf{secrets} --- \cmd{.env}, credentials, API keys, keystores
+\end{itemize}
+
+\section{Creating it}
+
+Create a file named exactly \cmd{.gitignore} at the root of the repository:
+
+\begin{lstlisting}
+nano .gitignore
+\end{lstlisting}
+
+Example contents:
+
+\begin{lstlisting}
+# extension patterns
+*.html
+*.log
+*.class
+
+# a specific file
+report.json
+
+# whole folders (trailing slash)
+reports/
+reports/screenshots/
+node_modules/
+target/
+
+# secrets - never commit these
+.env
+*.pem
+\end{lstlisting}
+
+\section{Pattern syntax}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Pattern} & \textbf{Matches} \\
+\midrule
+\cmd{*.log}        & any file ending in \cmd{.log}, at any depth \\
+\cmd{logs/}        & the directory \cmd{logs} and everything inside it \\
+\cmd{/config.json} & only \cmd{config.json} at the repository root \\
+\cmd{**/temp}      & \cmd{temp} at any level \\
+\cmd{!important.log} & an \textbf{exception} --- keep this one despite \cmd{*.log} \\
+\cmd{\#}           & a comment line \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Behaviour to expect}
+
+Once \cmd{*.html} is listed, creating \cmd{index.html} and running
+\cmd{git status} shows \emph{nothing}. Git silently ignores it. Delete the
+\cmd{.gitignore} and the file reappears in \cmd{git status}; restore it and
+it vanishes again.
+
+\begin{warnbox}[.gitignore only works on UNTRACKED files]
+If a file is \emph{already committed}, adding it to \cmd{.gitignore} does
+nothing --- Git keeps tracking it. You must first untrack it:
+\begin{lstlisting}
+git rm --cached secrets.env
+echo "secrets.env" >> .gitignore
+git commit -m "Stop tracking secrets.env"
+\end{lstlisting}
+And remember: the file still exists in the \emph{history}. For a leaked
+password, removing it from history is a separate, painful operation
+(\cmd{git filter-repo} / BFG) --- and you must rotate the credential anyway.
+\end{warnbox}
+
+\begin{tipbox}
+The \cmd{.gitignore} file itself \textbf{should} be committed --- that is
+how the rule reaches your teammates. Create it immediately after your first
+commit on a new repository.
+
+Starter templates for every language: \url{https://github.com/github/gitignore}
+\end{tipbox}
+
+%=====================================================================
+\chapter{Branching}
+
+\section{What a branch really is}
+
+A branch gives you \textbf{isolation}: a place to build a feature or run an
+experiment without touching anyone else's work, and without risking the
+stable code.
+
+\begin{keypoint}
+\textbf{Branches are always associated with commits.} A branch is created
+only when a commit exists, and technically a branch is nothing more than a
+lightweight, movable \textbf{pointer to a commit}.
+
+When you create a new branch, it is created from wherever \textbf{HEAD is
+currently pointing}.
+\end{keypoint}
+
+\begin{keypoint}[When two branches point to the same commit]
+If the HEAD of branch A and the HEAD of branch B point to the
+\textbf{same commit ID}, you can be 100\% certain both branches contain
+exactly the same files and the same content. We say the branches are
+\textbf{in sync}.
+
+In Git, everything is compared at the level of \emph{commits}, not files.
+Whether that commit holds 1 file or 1000 files is irrelevant.
+\end{keypoint}
+
+\section{Commands}
+
+\begin{lstlisting}
+git branch                    # list LOCAL branches
+git branch -r                 # list REMOTE-tracking branches
+git branch -a                 # list all branches
+git branch feature-1          # create a branch (does NOT switch to it)
+git branch -d feature-1       # delete a branch (safe: refuses if unmerged)
+git branch -D feature-1       # force delete
+git branch -m old new         # rename a branch
+git branch -vv                # show each branch + its upstream + last commit
+\end{lstlisting}
+
+\begin{keypoint}
+Plain \cmd{git branch} lists \textbf{local branches only} --- the branches
+that exist on \emph{your} laptop. Use \cmd{-r} for remote-tracking branches.
+The branch marked green (with an asterisk) is the one you are currently on.
+\end{keypoint}
+
+\section{Switching branches}
+
+\begin{lstlisting}
+git checkout feature-1        # the classic command
+git switch feature-1          # the modern command (Git 2.23+)
+
+git checkout -b feature-2     # create AND switch, in one step
+git switch -c feature-2       # same thing, modern syntax
+\end{lstlisting}
+
+\begin{interview}[What is the difference between \texttt{git checkout} and \texttt{git switch}?]
+Both move you from one branch to another. \cmd{git checkout} is the older,
+overloaded command --- it also restores files and detaches HEAD, which
+confused people. In version 2.23 Git introduced two focused commands:
+\cmd{git switch} purely for branches, and \cmd{git restore} purely for
+files. Either works for switching; \cmd{switch} is clearer.
+\end{interview}
+
+\subsection{What you see after switching}
+
+Files that exist only on the other branch simply disappear from your folder,
+and files belonging to the branch you switched to appear. This \emph{is} the
+isolation: work committed on \cmd{feature-1} is not present on
+\cmd{master} until it is merged.
+
+\section{Ahead / behind / in sync}
+
+\begin{diagram}
+\small
+\begin{verbatim}
+   master:     C1 <- C2 <- C3
+                            \
+   feature-1:                CF1        <- HEAD of feature-1
+
+   "feature-1 is ONE COMMIT AHEAD of master"
+   "master is ONE COMMIT BEHIND feature-1"
+   -> they are NOT in sync
+\end{verbatim}
+\end{diagram}
+
+\section{Golden rules of branching}
+
+\begin{warnbox}[Never work directly on the default branch]
+Never commit to \cmd{master} / \cmd{main} / \cmd{staging} / \cmd{qa}. These
+are \textbf{protected branches}.
+
+Always create your own branch from the protected branch, do your work there,
+and merge back through review. If you do not know which branch to start
+from, ask your senior --- do not guess.
+\end{warnbox}
+
+\begin{tipbox}[What branching buys you]
+\begin{itemize}
+  \item \textbf{Isolation} --- your broken code cannot break anyone else.
+  \item \textbf{Experimentation} --- try an approach; if it fails, delete the
+        branch.
+  \item \textbf{Parallelism} --- one person builds OTP login, another builds
+        forgot-password, a third works on CSS. If everyone worked on
+        \cmd{master} simultaneously it would be chaos and constant conflicts.
+\end{itemize}
+\end{tipbox}
+
+\begin{gapbox}[Not covered: detached HEAD]
+If you check out a \emph{commit} instead of a branch:
+\begin{lstlisting}
+git checkout ec9b6a1
+\end{lstlisting}
+HEAD points at a commit with no branch attached --- \textbf{detached HEAD}.
+You can look around, but new commits here belong to no branch and will be
+garbage-collected. To keep work made in this state:
+\begin{lstlisting}
+git switch -c rescue-branch
+\end{lstlisting}
+To get back safely: \cmd{git switch -} or \cmd{git switch main}.
+\end{gapbox}
+
+\begin{gapbox}[Not covered: naming conventions]
+\begin{lstlisting}
+feature/JIRA-123-otp-login
+bugfix/JIRA-456-cart-total
+hotfix/prod-payment-timeout
+release/2.4.0
+\end{lstlisting}
+Prefixes make branches sortable and self-documenting, and many CI systems
+key off them.
+\end{gapbox}
+
+%=====================================================================
+\chapter{Merging}
+
+\cmd{git merge} incorporates the commits of one branch into another.
+
+\begin{keypoint}[Direction matters]
+You must first be \textbf{on the branch that should receive the changes},
+then merge the other branch into it.
+\begin{lstlisting}
+git checkout master        # I am the DESTINATION
+git merge feature-1        # bring feature-1's commits into master
+\end{lstlisting}
+\end{keypoint}
+
+Whatever commits exist on \cmd{feature-1} and do not exist on \cmd{master}
+are brought across.
+
+\section{Scenario 1 --- Fast-forward merge}
+
+The source branch (e.g. \cmd{master}) has \textbf{not moved} since the
+feature branch was created. Its HEAD is still at the commit the branch
+started from.
+
+\begin{diagram}
+\small
+\begin{verbatim}
+ BEFORE                                  AFTER  git merge feature-1
+   master:    C1 <- C2 <- C3               master:    C1 <- C2 <- C3 <- CF1
+                            \                                            ^
+   feature-1:                CF1           feature-1: ------------------ CF1
+\end{verbatim}
+\end{diagram}
+
+Git simply slides the \cmd{master} pointer forward onto \cmd{CF1}.
+No new commit is created. This is a \textbf{fast-forward} merge.
+
+\section{Scenario 2 --- Three-way merge (a merge commit is created)}
+
+Now suppose \cmd{master} \emph{did} move --- because another developer's
+feature was merged into it first. Both branches have advanced independently.
+
+\begin{diagram}
+\small
+\begin{verbatim}
+   master:    C1 <- C2 <- C3 <- CF1                 (developer 1 merged first)
+                          \
+   feature-2:              CF2                      (developer 2 still on old base)
+
+   git checkout master ; git merge feature-2
+
+   master:    C1 <- C2 <- C3 <- CF1 <- CF12          CF12 = CF1 + CF2
+                          \             /
+   feature-2:              CF2 --------
+\end{verbatim}
+\end{diagram}
+
+If Git simply moved the pointer to \cmd{CF2} you would \textbf{lose}
+\cmd{feature-1}'s file. So instead Git creates a \textbf{new merge commit}
+containing the union of both sides, and opens an editor asking for a merge
+commit message.
+
+\begin{keypoint}[The rule that decides which merge you get]
+\begin{itemize}
+  \item If the \textbf{source branch's HEAD has NOT changed} since you
+        branched off $\Rightarrow$ simple fast-forward merge.
+  \item If the \textbf{source branch's HEAD HAS changed} $\Rightarrow$ Git
+        creates a \textbf{new commit object} (a merge commit).
+\end{itemize}
+A moved HEAD means an update happened on that branch that your branch does
+not know about.
+\end{keypoint}
+
+\begin{gapbox}[Not covered: forcing one behaviour or the other]
+\begin{lstlisting}
+git merge --no-ff feature-1   # ALWAYS create a merge commit (keeps feature history visible)
+git merge --ff-only feature-1 # refuse unless it can fast-forward
+git merge --squash feature-1  # collapse all of feature-1 into ONE staged change
+git merge --abort             # cancel a merge that went wrong
+\end{lstlisting}
+Many teams mandate \cmd{--no-ff} so that every feature appears as a distinct
+bubble in the history graph.
+\end{gapbox}
+
+\section{Merging is not only into master}
+
+Any branch can be merged into any other branch: \cmd{feature-1} into
+\cmd{feature-2}, \cmd{branch-A} into \cmd{branch-B}. \cmd{master} is used in
+examples only because it is the common case.
+
+\section{Merging in the real world = Continuous Integration}
+
+\begin{keypoint}
+``Merge'' and ``integrate'' mean the same thing. The CI in
+\textbf{CI/CD pipeline} --- \emph{Continuous Integration} --- is exactly
+this: code moving from one branch into another, automatically and
+repeatedly.
+
+But merging is never just a command. Before code is allowed to merge it
+normally passes: unit tests $\rightarrow$ code-quality/static analysis
+$\rightarrow$ peer code review $\rightarrow$ then merge.
+\end{keypoint}
+
+%=====================================================================
+\chapter{Merge Conflicts}
+
+\section{When does a conflict happen?}
+
+As long as two developers edit \textbf{different files}, Git merges
+automatically and silently. A conflict arises when two branches modify
+\textbf{the same lines of the same file} differently, and Git cannot decide
+which version should win.
+
+\section{What it looks like}
+
+\begin{lstlisting}
+$ git merge feature-2
+Auto-merging f1.txt
+CONFLICT (content): Merge conflict in f1.txt
+Automatic merge failed; fix conflicts and then commit the result.
+\end{lstlisting}
+
+Opening the file:
+
+\begin{lstlisting}
+<<<<<<< HEAD
+abcd demo content ... written by Rahul
+=======
+This is a demo content written in feature-2 branch by Raj
+>>>>>>> feature-2
+\end{lstlisting}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Marker} & \textbf{Meaning} \\
+\midrule
+\cmd{<<<<<<< HEAD} & start of \textbf{your current branch's} version \\
+\cmd{=======} & the dividing line \\
+\cmd{>>>>>>> feature-2} & end of the \textbf{incoming} version \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{keypoint}
+\textbf{HEAD tells you where you currently are.} The block above
+\cmd{=======} is your branch's content; the block below is the incoming
+change from the branch being merged.
+\end{keypoint}
+
+\section{How to resolve it}
+
+\begin{enumerate}
+  \item Open the conflicted file.
+  \item Decide what the final content should be --- keep yours, keep theirs,
+        keep both in some order, or write something new.
+  \item \textbf{Delete the three marker lines}
+        (\cmd{<<<<<<<}, \cmd{=======}, \cmd{>>>>>>>}).
+  \item Save the file.
+  \item Stage it and commit --- resolving a conflict always produces a new
+        commit.
+\end{enumerate}
+
+\begin{lstlisting}
+git status                       # lists the conflicted files
+# ...edit the files...
+git add f1.txt
+git commit -m "Resolved merge conflict in f1.txt"
+\end{lstlisting}
+
+\begin{keypoint}
+A conflict needs to be resolved \textbf{only once}. After that commit
+exists, merging the same branches into any other branch happens cleanly.
+But somebody has to do it.
+\end{keypoint}
+
+\section{The human part}
+
+\begin{tipbox}
+Git cannot know whose code matters more --- it is not a technical decision,
+it is a communication one. The two developers who edited that file should
+talk to each other and agree.
+
+A team lead can mediate, but a third person cannot resolve a conflict
+between two people's code correctly. If you are merging someone's code and
+hit a conflict, reach out to them.
+\end{tipbox}
+
+\section{Avoiding conflicts}
+
+\begin{interview}[How do you avoid merge conflicts?]
+\begin{itemize}
+  \item Keep branches short-lived; merge often instead of once a month.
+  \item Pull the protected branch into your branch regularly so you never
+        drift far from it.
+  \item Prefer \cmd{git fetch} + inspect + \cmd{git merge} over a blind
+        \cmd{git pull} --- fetch gives you a chance to \emph{see} what
+        changed before it lands on your branch.
+  \item Split work so that two people are rarely editing the same file.
+  \item Never let everyone commit on the same branch.
+\end{itemize}
+\end{interview}
+
+\begin{gapbox}[Not covered: useful conflict tools]
+\begin{lstlisting}
+git merge --abort                 # give up and return to the pre-merge state
+git checkout --ours   file.txt    # take MY version wholesale
+git checkout --theirs file.txt    # take THEIR version wholesale
+git mergetool                     # open a configured visual 3-way merge tool
+git config --global rerere.enabled true   # remember how you resolved before
+\end{lstlisting}
+\end{gapbox}
+
+%=====================================================================
+\chapter{\texttt{git cherry-pick}}
+
+\begin{interview}[Bring changes from feature-1 into master WITHOUT using \texttt{git merge}]
+Use \cmd{git cherry-pick}. It copies one specific commit from any branch and
+applies it to your current branch.
+\begin{lstlisting}
+git checkout master
+git cherry-pick <commit-id>
+git cherry-pick <id1> <id2>          # several commits
+git cherry-pick <id1>^..<id2>        # a range
+\end{lstlisting}
+\end{interview}
+
+\begin{keypoint}
+Cherry-pick does \textbf{not} move the original commit. It creates a
+\textbf{brand-new commit with a different commit ID} on the target branch,
+carrying the same content changes.
+\end{keypoint}
+
+\section{Why it exists: feature-based deployment}
+
+Three developers build feature-1, feature-2 and feature-3. Release day
+arrives. Feature-1 and feature-3 are tested and ready; feature-2 is not.
+Something still has to ship.
+
+During deployment the lead cherry-picks the individual commits that contain
+working code into the production branch. Partial, ready features ship now;
+the unfinished one waits for the next release cycle.
+
+\begin{tipbox}
+Cherry-pick is also the standard mechanism for \textbf{hotfixes}: fix the bug
+once on \cmd{main}, then cherry-pick that single commit onto the
+\cmd{release/2.4} branch, rather than merging everything else along with it.
+\end{tipbox}
+
+\begin{warnbox}
+Overusing cherry-pick creates duplicate commits with different IDs across
+branches, which makes history confusing and can cause conflicts when the
+branches are eventually merged properly. Use it deliberately, not as a
+substitute for merging.
+\end{warnbox}
+
+%=====================================================================
+\chapter{\texttt{git rebase} --- The Missing Chapter}
+
+\begin{gapbox}[Not covered in the class at all, and asked in almost every interview]
+\cmd{git rebase} is the third way to integrate branches (alongside merge and
+cherry-pick). It \textbf{replays} your commits on top of another branch,
+producing a straight, linear history.
+\end{gapbox}
+
+\section{Merge vs. rebase}
+
+\begin{diagram}
+\small
+\begin{verbatim}
+   Starting point:
+        main:      A <- B <- C
+                        \
+        feature:         D <- E
+
+   git merge main  (while on feature)        git rebase main  (while on feature)
+        A <- B <- C <----------\                  A <- B <- C <- D' <- E'
+              \                 M
+               D <- E ---------/                  (D and E are RECREATED with
+        (extra merge commit, history forks)        new commit IDs, history is linear)
+\end{verbatim}
+\end{diagram}
+
+\begin{lstlisting}
+git checkout feature
+git rebase main            # replay feature's commits on top of main
+git rebase --continue      # after resolving a conflict
+git rebase --abort         # bail out completely
+git rebase --skip          # drop the current commit and continue
+\end{lstlisting}
+
+\section{Interactive rebase --- cleaning up before review}
+
+\begin{lstlisting}
+git rebase -i HEAD~4
+\end{lstlisting}
+
+An editor opens listing your last four commits. Replace \cmd{pick} with:
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Keyword} & \textbf{Effect} \\
+\midrule
+\cmd{pick}   & keep the commit as-is \\
+\cmd{reword} & keep the commit, edit its message \\
+\cmd{squash} & merge into the previous commit, combine messages \\
+\cmd{fixup}  & merge into the previous commit, discard this message \\
+\cmd{edit}   & pause here so you can amend the commit \\
+\cmd{drop}   & delete the commit entirely \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This is how you turn ``wip'', ``wip 2'', ``fix typo'', ``actually fix it''
+into a single clean commit before opening a pull request.
+
+\begin{warnbox}[The Golden Rule of Rebase]
+\textbf{Never rebase commits that you have already pushed to a shared
+branch.}
+
+Rebasing rewrites commit IDs. If a teammate has based work on the old
+commits, their history and yours no longer match, and recovering that is
+genuinely painful. Rebase only your own, unpushed, local commits.
+\end{warnbox}
+
+\begin{interview}[Difference between merge and rebase?]
+\begin{itemize}
+  \item \textbf{Merge} preserves the true history and creates a merge commit
+        where the branches join. History is accurate but can look tangled.
+  \item \textbf{Rebase} rewrites your commits on top of the target branch,
+        giving a clean, linear history --- but the commits are new objects
+        with new IDs.
+  \item \textbf{Rule:} merge shared/public branches; rebase your own private
+        feature branch to keep it up to date before raising a PR.
+\end{itemize}
+\end{interview}
+
+%=====================================================================
+\chapter{Undoing Things: \texttt{reset}, \texttt{revert}, \texttt{restore}}
+
+\section{\texttt{git reset}}
+
+\cmd{git reset} gives you three abilities:
+
+\begin{enumerate}
+  \item \textbf{Unstage} files (move them back out of the staging area).
+  \item \textbf{Undo} commits.
+  \item \textbf{Discard} commits entirely.
+\end{enumerate}
+
+It has three modes:
+
+\begin{center}
+\begin{tabular}{@{}lp{5.2cm}p{6.4cm}@{}}
+\toprule
+\textbf{Mode} & \textbf{Commits} & \textbf{Your changes end up} \\
+\midrule
+\cmd{--soft}  & removed from the branch & in the \textbf{staging area} \\
+\cmd{--mixed} \newline \small(the default) & removed from the branch & in the \textbf{non-staging area} \\
+\cmd{--hard}  & removed from the branch & \textbf{deleted permanently} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lstlisting}
+git reset --soft  <commit-id>
+git reset --mixed <commit-id>      # same as: git reset <commit-id>
+git reset --hard  <commit-id>
+
+git reset --hard HEAD~1            # throw away the last commit and its changes
+git reset HEAD~1                   # undo the last commit, keep changes to re-edit
+\end{lstlisting}
+
+\subsection{Worked example}
+
+Three commits, each adding a line to \cmd{f1.txt} (``This is line 1'',
+``line 2'', ``line 3''). You decide commit 3 was wrong.
+
+\begin{itemize}
+  \item \cmd{git reset --soft <C2>} --- commit 3 disappears from
+        \cmd{git log}, but the text is still in the file and
+        \cmd{git status} shows it \textbf{staged}. You can inspect it with
+        \cmd{git diff --staged}.
+  \item \cmd{git reset --mixed <C2>} --- same, except the change sits in the
+        \textbf{non-staging} area and must be re-added before committing.
+  \item \cmd{git reset --hard <C2>} --- the content is \textbf{gone} from
+        the file. To get it back you would have to write the code again.
+\end{itemize}
+
+\begin{warnbox}[\texttt{git reset --hard} is destructive]
+This is a dangerous command. If multiple developers contribute to the
+project, undoing a commit this way \textbf{affects everyone} --- the commit
+vanishes from the branch history, and if someone else depended on it you
+have handed them a pile of conflicts.
+
+\textbf{Never use \cmd{git reset --hard} on a branch that has been pushed
+and shared.}
+\end{warnbox}
+
+\begin{keypoint}[When is reset acceptable?]
+Only on your \textbf{own personal project} or your \textbf{own local
+branch that you have not yet pushed} to GitHub / GitLab / Bitbucket. There,
+\cmd{--soft}, \cmd{--mixed} and even \cmd{--hard} are perfectly fine.
+\end{keypoint}
+
+\section{\texttt{git revert}}
+
+\begin{lstlisting}
+git revert <commit-id>
+git revert --no-edit <commit-id>
+git revert -m 1 <merge-commit-id>   # reverting a merge commit
+\end{lstlisting}
+
+\cmd{git revert} undoes a commit by \textbf{creating a new commit} that
+applies the inverse of the original changes. The original commit stays in
+history.
+
+\begin{keypoint}
+With \cmd{revert}, \textbf{history is preserved}. The mistaken commit is
+still there, and a new commit (``Revert ...'') sits on top cancelling it
+out. You can always \cmd{git checkout} the old commit and view that content
+again --- \textbf{no data is lost}.
+\end{keypoint}
+
+\subsection{Worked example}
+
+\cmd{f1.txt} gains a name per commit: Tom, then Jerry, then Droopy. You
+should not have added Droopy.
+
+\begin{lstlisting}
+git revert <droopy-commit-id>
+\end{lstlisting}
+
+An editor opens for the revert commit message. Afterwards \cmd{git log}
+shows \textbf{four} commits, not two: Tom, Jerry, Droopy, and
+``Revert Droopy''. Opening the file shows only Tom and Jerry.
+
+\section{reset vs. revert --- the decision}
+
+\begin{center}
+\begin{tabular}{@{}p{3.2cm}p{5.4cm}p{5.4cm}@{}}
+\toprule
+ & \textbf{git reset} & \textbf{git revert} \\
+\midrule
+What it does & moves the branch pointer back & adds a new inverse commit \\
+History & rewritten / commits removed & fully preserved \\
+Data loss risk & yes (\cmd{--hard}) & none \\
+Safe on shared branches & \textbf{no} & \textbf{yes} \\
+Use it for & your own unpushed local work & anything already pushed or public \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{interview}[How do you undo commits in Git?]
+Two options: \cmd{git reset} and \cmd{git revert}.
+
+\textbf{The ideal one to use is \cmd{git revert}}, because when you work in
+a public repository or a collaborative environment you must never lose the
+history of changes. Use \cmd{git reset} only when you are working on your
+own personal project or your own local branch that has not been pushed.
+\end{interview}
+
+\section{Restoring files (not commits)}
+
+\begin{gapbox}[Not covered: \texttt{git restore} and \texttt{git clean}]
+\begin{lstlisting}
+git restore file.txt              # discard working-directory edits to a file
+git restore --staged file.txt     # unstage, keep the edits
+git restore --source=HEAD~2 f.txt # bring back an old version of one file
+git checkout -- file.txt          # the older equivalent of the first form
+
+git clean -n                      # DRY RUN: list untracked files that would be deleted
+git clean -fd                     # actually delete untracked files and folders
+\end{lstlisting}
+\cmd{git clean} is how you get rid of build junk and stray untracked files.
+Always run \cmd{-n} first.
+\end{gapbox}
+
+\section{The safety net: \texttt{git reflog}}
+
+\begin{gapbox}[Not covered -- and it is the command that saves careers]
+Git records every movement of HEAD, including movements caused by
+\cmd{reset --hard}, rebase and branch deletion, for around 90 days.
+
+\begin{lstlisting}
+git reflog
+# ec9b6a1 HEAD@{0}: reset: moving to HEAD~1
+# 4f3a2b8 HEAD@{1}: commit: Added OTP login
+git reset --hard 4f3a2b8      # recover the "lost" commit
+\end{lstlisting}
+
+So a \cmd{--hard} reset on \emph{local} work is usually recoverable ---
+provided you have not garbage-collected and you act reasonably soon. This
+does not make \cmd{--hard} safe on shared branches; it just means your own
+mistakes are rarely fatal.
+\end{gapbox}
+
+%=====================================================================
+\chapter{\texttt{git stash} --- Parking Work Temporarily}
+
+\section{The problem it solves}
+
+You have modified a tracked file. The work is half-finished, so you do not
+want to commit it. But something urgent means you must switch to another
+branch. Git refuses:
+
+\begin{lstlisting}
+$ git checkout jatin
+error: Your local changes to the following files would be overwritten by checkout:
+        abc-demo
+Please commit your changes or stash them before you switch branches.
+\end{lstlisting}
+
+\begin{keypoint}
+\cmd{git stash} saves your changes \textbf{temporarily} in a separate space,
+leaving your working directory clean, so that you regain the freedom to
+switch branches.
+
+You should only commit when your code actually works and is ready to be used
+by other team members. Until then --- stash.
+\end{keypoint}
+
+\section{Commands}
+
+\begin{lstlisting}
+git stash                        # stash tracked, modified files
+git stash push -m "wip: otp ui"  # stash with a label
+git stash list                   # show all stashes: stash@{0}, stash@{1}, ...
+git stash apply stash@{0}        # re-apply, KEEPING the stash in the list
+git stash pop                    # re-apply the newest AND remove it from the list
+git stash show -p stash@{0}      # view what is inside a stash
+git stash drop stash@{0}         # delete one stash
+git stash clear                  # delete ALL stashes
+\end{lstlisting}
+
+\begin{keypoint}
+\cmd{git stash} by default handles \textbf{modifications to files Git is
+already tracking}. Brand-new untracked files are \emph{not} stashed unless
+you ask:
+\begin{lstlisting}
+git stash -u        # include untracked files
+git stash -a        # include untracked AND ignored files
+\end{lstlisting}
+\end{keypoint}
+
+\begin{gapbox}[Not covered: stash into a branch]
+\begin{lstlisting}
+git stash branch new-feature stash@{0}
+\end{lstlisting}
+Creates a new branch from the commit the stash was made on, applies the
+stash there, and drops it. Perfect when you realise the parked work deserves
+its own branch.
+\end{gapbox}
+
+%=====================================================================
+\chapter{Remote Repositories}
+
+\section{Why they exist}
+
+Everything so far lived on one laptop. Two problems:
+
+\begin{enumerate}
+  \item \textbf{Sharing.} Your teammates cannot see or contribute to your
+        automation framework. Zipping it and emailing it is not version
+        control.
+  \item \textbf{Safety.} If the laptop is lost, stolen, or the OS becomes
+        corrupted, every project is gone.
+\end{enumerate}
+
+\begin{keypoint}[Terminology, precisely]
+\begin{itemize}
+  \item \textbf{Remote repository service providers} --- GitHub, GitLab,
+        Bitbucket, AWS CodeCommit. The \emph{websites}.
+  \item \textbf{Remote repository} --- the \emph{project} you create on one
+        of those websites.
+  \item \textbf{Local repository} --- the \cmd{.git} folder on your laptop.
+\end{itemize}
+\end{keypoint}
+
+They also give you \textbf{access control} --- deciding who may read and
+who may write.
+
+\section{Connecting local to remote: \texttt{origin}}
+
+\begin{lstlisting}
+git remote add origin https://gitlab.com/group/project.git
+git remote                # list remote names
+git remote -v             # verbose: names + URLs (fetch and push)
+git remote remove origin
+git remote rename origin upstream
+git remote set-url origin <new-url>
+\end{lstlisting}
+
+\begin{keypoint}[What is \texttt{origin}?]
+\textbf{\texttt{origin} is simply the NAME given to your remote
+repository.} It is a short alias that points to the long remote URL, so you
+never have to type the URL again.
+
+You \emph{can} rename it, but you should not: \cmd{origin} is the globally
+accepted convention, and every tutorial and StackOverflow answer assumes it.
+\end{keypoint}
+
+\begin{warnbox}
+Copy the remote URL from the ``Clone'' button --- it ends in \cmd{.git}.
+Do not copy the URL from the browser address bar.
+\end{warnbox}
+
+\section{Pushing: \texttt{git push}}
+
+\begin{lstlisting}
+git push -u origin master        # FIRST time for a branch (creates it remotely)
+git push --set-upstream origin master   # same thing, long form
+git push                         # every time after that
+git push origin --delete feature-1      # delete a remote branch
+\end{lstlisting}
+
+\begin{keypoint}
+\cmd{-u} (or \cmd{--set-upstream}) is needed \textbf{only the first time}
+you push a branch, because the corresponding branch does not exist on the
+remote yet. It creates the remote branch \emph{and} links your local branch
+to it.
+
+From then on, a bare \cmd{git push} knows exactly where to go.
+\end{keypoint}
+
+The first push will ask you to authenticate --- typically ``sign in with
+your browser''. After that the credential manager remembers you.
+
+\section{Cloning: \texttt{git clone}}
+
+\begin{lstlisting}
+git clone https://github.com/user/automation-framework.git
+git clone <url> my-folder-name       # clone into a differently named folder
+git clone -b develop <url>           # clone and check out a specific branch
+git clone --depth 1 <url>            # shallow clone: latest commit only (fast)
+\end{lstlisting}
+
+\begin{keypoint}[When to use clone --- once per project]
+\cmd{git clone} is used \textbf{only when you do not have the project at
+all} --- you are joining a team and setting up your machine for the first
+time.
+
+In one command it: downloads the project, creates the folder, runs the
+equivalent of \cmd{git init}, sets up \cmd{origin} for you, and checks out
+the default branch. You do \textbf{not} need \cmd{git init} or
+\cmd{git remote add origin} afterwards.
+\end{keypoint}
+
+After cloning, immediately create your own branch --- never work on the
+default branch:
+
+\begin{lstlisting}
+git clone <url>
+cd project
+git switch -c jatin
+\end{lstlisting}
+
+\section{Remote-tracking branches}
+
+When you push, a mirror of your branch appears on the server, and your local
+repository keeps a read-only bookmark of it called a
+\textbf{remote-tracking branch}, named \cmd{origin/<branch>}.
+
+\begin{lstlisting}
+git branch          # master, feature-1, feature-2          <- LOCAL
+git branch -r       # origin/master, origin/feature-1, ...   <- REMOTE-TRACKING
+git branch -a       # both
+git branch -vv      # local branches + which remote branch each tracks
+\end{lstlisting}
+
+\subsection{Reading \texttt{git log} output}
+
+\begin{lstlisting}
+commit 8136290... (HEAD -> master, origin/master, origin/feature-2, feature-2)
+\end{lstlisting}
+
+\begin{keypoint}[How to interpret that line]
+\begin{itemize}
+  \item \cmd{master} $\rightarrow$ your \textbf{local} branch.
+  \item \cmd{origin/master} $\rightarrow$ your \textbf{remote-tracking}
+        branch.
+  \item Both names on the same commit means: \textbf{local master is in sync
+        with remote master}. Everything you committed locally also exists on
+        the server.
+\end{itemize}
+\end{keypoint}
+
+Two people can both have a local branch called \cmd{master}. They are
+completely independent objects until they are pushed to and pulled from a
+shared remote.
+
+%=====================================================================
+\chapter{Downloading Changes: \texttt{fetch} and \texttt{pull}}
+
+\begin{keypoint}[The single most misunderstood pair in Git]
+\begin{itemize}
+  \item \textbf{\cmd{git fetch}} is the command that actually
+        \textbf{downloads}. It updates your \textbf{remote-tracking
+        branches} (\cmd{origin/*}) and \emph{stops there}. Your local
+        branches and your working files are untouched.
+  \item \textbf{\cmd{git pull}} does \textbf{not} download by itself. It is
+        a \textbf{combination of two commands}:
+        \[\texttt{git pull} \;=\; \texttt{git fetch} \;+\; \texttt{git merge}\]
+\end{itemize}
+Saying ``pull downloads the changes'' in an interview is the common wrong
+answer. Fetch downloads; merge integrates; pull does both.
+\end{keypoint}
+
+\section{\texttt{git fetch}}
+
+\begin{lstlisting}
+git fetch                        # update tracking branches for the default remote
+git fetch origin master          # only one specific branch  <- preferred
+git fetch --all                  # every configured remote (rarely what you want)
+git fetch --prune                # ALSO delete tracking branches removed on the server
+\end{lstlisting}
+
+\subsection{The full manual workflow}
+
+\begin{lstlisting}
+git fetch                        # 1. download; origin/master is now up to date
+git log origin/master            # 2. inspect what actually changed
+git checkout master
+git merge origin/master          # 3. integrate it into MY local branch
+\end{lstlisting}
+
+\begin{keypoint}
+\cmd{git fetch} will always update the remote-tracking branches, but it
+\textbf{never} adds those changes to your local branch. To bring them in you
+must \cmd{merge}.
+
+If \cmd{git fetch} prints no output, it means you are already up to date ---
+you have the latest code.
+\end{keypoint}
+
+\subsection{\texttt{--prune}}
+
+When a branch is deleted on the server, your local \cmd{origin/<branch>}
+bookmark still lingers. \cmd{git fetch --prune} removes those stale
+references.
+
+\subsection{Why bother with fetch at all?}
+
+\begin{keypoint}[The real reason to prefer fetch]
+Fetch gives you an \textbf{extra step}: the chance to look at what changed
+on the remote branch \emph{before} deciding whether to merge it into your
+local branch.
+
+That inspection step is one of the best ways to \textbf{avoid merge
+conflicts}. A blind \cmd{git pull} drops other people's changes straight
+onto your work-in-progress.
+\end{keypoint}
+
+\section{\texttt{git pull}}
+
+\begin{lstlisting}
+git pull                          # fetch + merge from the tracked upstream
+git pull origin demo-123          # fetch a SPECIFIC branch and merge it into the current one
+git pull --rebase                 # fetch + REBASE instead of merge (linear history)
+\end{lstlisting}
+
+\begin{keypoint}[When is a blind \texttt{git pull} safe?]
+On a \textbf{protected branch you never commit to} --- \cmd{master},
+\cmd{main}, \cmd{staging}. Since you never make local commits there, there
+is nothing of yours to conflict with, so you can pull directly.
+
+On \textbf{your own working branch}, fetch first, look, then merge.
+\end{keypoint}
+
+Note that \cmd{git pull} is not limited to the matching branch --- you can
+pull \emph{any} branch into your current one, as in
+\cmd{git pull origin demo-123}. Run a \cmd{git fetch} first so your
+repository even knows that branch exists.
+
+%=====================================================================
+\chapter{Fork and Pull Requests --- The Missing Collaboration Model}
+
+\begin{gapbox}[Never discussed in the class -- and it is how open source works]
+Everything so far assumed you have \textbf{write access} to the repository.
+Very often you do not.
+\end{gapbox}
+
+\section{What a fork is}
+
+A \textbf{fork} is a \emph{server-side copy} of somebody else's repository
+into your own account on GitHub/GitLab. It is a button on the website, not
+a Git command.
+
+\begin{center}
+\begin{tabular}{@{}p{3.2cm}p{5.2cm}p{5.6cm}@{}}
+\toprule
+ & \textbf{Clone} & \textbf{Fork} \\
+\midrule
+Where the copy lives & your laptop & your account on the hosting service \\
+Performed by & the \cmd{git clone} command & a button on the website \\
+Needs write access & to push, yes & no --- you own the fork \\
+Typical use & you are on the team & open source, or external contributors \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The fork workflow, end to end}
+
+\begin{lstlisting}
+# 1. Click "Fork" on github.com/original-owner/project
+
+# 2. Clone YOUR fork
+git clone https://github.com/your-name/project.git
+cd project
+
+# 3. Add the ORIGINAL repo as a second remote, conventionally "upstream"
+git remote add upstream https://github.com/original-owner/project.git
+git remote -v
+#   origin    https://github.com/your-name/project.git      (fetch/push)
+#   upstream  https://github.com/original-owner/project.git (fetch/push)
+
+# 4. Work on a branch
+git switch -c fix/typo-in-readme
+# ...edit, add, commit...
+
+# 5. Push to YOUR fork
+git push -u origin fix/typo-in-readme
+
+# 6. Open a Pull Request on the website: your fork -> original repo
+
+# 7. Keep your fork current over time
+git fetch upstream
+git checkout main
+git merge upstream/main
+git push origin main
+\end{lstlisting}
+
+\section{Pull Request / Merge Request}
+
+A \textbf{Pull Request} (GitHub, Bitbucket) or \textbf{Merge Request}
+(GitLab) is a formal, reviewable proposal to merge one branch into another.
+It is where professional Git actually happens.
+
+A PR bundles together:
+
+\begin{itemize}
+  \item the diff of every commit on the branch
+  \item line-by-line review comments from teammates
+  \item automated CI results --- unit tests, static analysis, coverage
+  \item required approvals before the merge button unlocks
+  \item a permanent record of \emph{why} the change was made
+\end{itemize}
+
+\begin{keypoint}[The real-world workflow, start to finish]
+\begin{enumerate}\itemsep2pt
+  \item \cmd{git clone} (or fork + clone) the project.
+  \item \cmd{git switch -c feature/JIRA-123-otp-login} from the protected
+        branch.
+  \item Write code. Commit in small, meaningful steps.
+  \item \cmd{git fetch} + merge the protected branch back into yours so you
+        stay current.
+  \item \cmd{git push -u origin feature/JIRA-123-otp-login}.
+  \item Open a Pull Request.
+  \item CI runs; reviewers comment; you push follow-up commits.
+  \item On approval the PR is merged (often squashed).
+  \item Delete the branch, locally and remotely.
+\end{enumerate}
+\end{keypoint}
+
+\section{Protected branches}
+
+\begin{gapbox}[Mentioned but never explained]
+A protected branch is one the hosting service refuses to let you push to
+directly. Typical protection rules:
+\begin{itemize}
+  \item no direct pushes --- changes must arrive via a Pull Request
+  \item at least $N$ approving reviews required
+  \item all CI checks must pass
+  \item no force-push, no branch deletion
+\end{itemize}
+This is the mechanism that \emph{enforces} the rule ``never work on master''.
+If you do not know which branch is protected in your project, ask your
+senior which branch to start from.
+\end{gapbox}
+
+%=====================================================================
+\chapter{Topics the Course Did Not Reach}
+
+\section{Tags and releases}
+
+\begin{gapbox}
+A \textbf{branch} moves as you commit. A \textbf{tag} is a permanent name
+pinned to one specific commit --- used to mark releases.
+\begin{lstlisting}
+git tag                              # list tags
+git tag v1.0.0                       # lightweight tag on HEAD
+git tag -a v1.0.0 -m "First release" # ANNOTATED tag (preferred: stores author+date+message)
+git tag -a v1.0.0 <commit-id>        # tag an older commit
+git show v1.0.0
+git push origin v1.0.0               # tags are NOT pushed by git push
+git push origin --tags               # push all tags
+git tag -d v1.0.0                    # delete locally
+git push origin --delete v1.0.0      # delete remotely
+git checkout v1.0.0                  # inspect the code exactly as it shipped
+\end{lstlisting}
+Use annotated tags for anything you release. Semantic versioning:
+\texttt{MAJOR.MINOR.PATCH}.
+\end{gapbox}
+
+\section{Authentication: SSH keys and tokens}
+
+\begin{gapbox}[The ``You can't push using SSH until you add an SSH key'' warning]
+That warning appears on GitLab/GitHub because you have not registered a
+public key. Two ways to authenticate:
+
+\textbf{1. HTTPS + Personal Access Token (PAT).} Passwords no longer work
+for Git over HTTPS. Generate a token in the website's settings and use it in
+place of your password. The credential manager caches it.
+
+\textbf{2. SSH keys} --- cleaner for daily work:
+\begin{lstlisting}
+ssh-keygen -t ed25519 -C "you@example.com"    # generates ~/.ssh/id_ed25519(.pub)
+cat ~/.ssh/id_ed25519.pub                     # copy this PUBLIC key
+# paste it into  GitHub/GitLab -> Settings -> SSH Keys
+ssh -T git@github.com                         # test the connection
+git remote set-url origin git@github.com:user/repo.git
+\end{lstlisting}
+Never share or commit the \emph{private} key (the file without \cmd{.pub}).
+\end{gapbox}
+
+\section{Branching strategies}
+
+\begin{gapbox}
+Teams do not invent branch layouts per project; they pick a strategy.
+
+\textbf{Git Flow} --- \cmd{main} (production), \cmd{develop} (integration),
+plus \cmd{feature/*}, \cmd{release/*}, \cmd{hotfix/*}. Structured, suits
+scheduled releases and versioned products.
+
+\textbf{GitHub Flow} --- one long-lived \cmd{main}; every change is a
+short-lived branch merged via PR and deployed immediately. Suits
+continuous deployment.
+
+\textbf{Trunk-Based Development} --- everyone integrates into \cmd{main}
+several times a day behind feature flags. Requires strong automated testing;
+common at large scale.
+\end{gapbox}
+
+\section{Other commands worth knowing}
+
+\begin{gapbox}
+\begin{lstlisting}
+git blame file.txt        # who last modified each line, and in which commit
+git bisect start          # binary-search the history to find the commit that broke something
+git bisect bad ; git bisect good <old-commit>
+git shortlog -sn          # commit count per author
+git archive -o rel.zip HEAD          # export a clean zip with no .git folder
+git worktree add ../hotfix hotfix    # a SECOND working directory for the same repo
+git gc                    # garbage-collect and compress the object database
+git fsck                  # check repository integrity
+\end{lstlisting}
+
+\textbf{Git hooks} --- scripts in \cmd{.git/hooks/} that run automatically:
+\cmd{pre-commit} (lint/format before every commit),
+\cmd{commit-msg} (enforce message format),
+\cmd{pre-push} (run tests before pushing). Tools like \emph{husky} and
+\emph{pre-commit} manage these for a whole team.
+
+\textbf{Git LFS} (Large File Storage) --- for videos, datasets, binaries.
+Git stores a small pointer instead of the file itself.
+\end{gapbox}
+
+%=====================================================================
+\chapter{Interview Question Bank}
+
+\begin{interview}[What is the difference between Git and GitHub?]
+Git is a distributed version control tool that runs on your machine. GitHub
+is a web service that \emph{hosts} Git repositories and adds collaboration
+features --- pull requests, issues, CI, access control. GitLab and Bitbucket
+are alternatives to GitHub, not to Git.
+\end{interview}
+
+\begin{interview}[What is the difference between the staging area and the working directory?]
+The working directory (non-staging area) holds your actual files as you edit
+them; Git is not tracking those edits yet. The staging area is a holding
+zone where you assemble exactly the set of changes that will go into the next
+commit. \cmd{git add} moves information from the first to the second;
+\cmd{git commit} turns the second into a permanent commit object.
+\end{interview}
+
+\begin{interview}[What does a commit object contain?]
+Four things: who committed, when it was committed, the commit message, and a
+snapshot of the files in the staging area. Its identifier is a 40-character
+SHA-1 hash of that content. Every commit after the first also references its
+parent commit.
+\end{interview}
+
+\begin{interview}[What is HEAD?]
+A pointer to the latest commit on your current branch. Its position can be
+moved --- with \cmd{checkout}, \cmd{switch} or \cmd{reset}.
+\end{interview}
+
+\begin{interview}[How do you undo \texttt{git add}?]
+\cmd{git rm --cached <file>}, or the modern \cmd{git restore --staged <file>}.
+\end{interview}
+
+\begin{interview}[Difference between \texttt{git reset} and \texttt{git revert}?]
+\cmd{reset} moves the branch pointer backwards and can permanently discard
+work; it rewrites history and is unsafe on shared branches. \cmd{revert}
+creates a new commit that undoes an old one, preserving all history; it is
+safe on shared branches and is what you should use in a collaborative
+environment.
+\end{interview}
+
+\begin{interview}[Difference between \texttt{git fetch} and \texttt{git pull}?]
+\cmd{fetch} downloads remote changes and updates remote-tracking branches
+only. \cmd{pull} = \cmd{fetch} + \cmd{merge}, so it also integrates those
+changes into your current local branch. Prefer fetch when you want to inspect
+before integrating --- it is one of the best ways to avoid conflicts.
+\end{interview}
+
+\begin{interview}[Difference between merge and rebase?]
+Merge preserves the actual branch topology and may create a merge commit.
+Rebase replays your commits on top of another branch, creating new commit
+IDs and a linear history. Never rebase commits that are already pushed and
+shared.
+\end{interview}
+
+\begin{interview}[Difference between \texttt{git clone} and \texttt{git fork}?]
+Clone is a Git command that copies a repository to your local machine. Fork
+is a hosting-platform feature that copies someone else's repository into
+your own account so that you can push to it without write access to the
+original; you then propose changes back via a pull request.
+\end{interview}
+
+\begin{interview}[How do you bring a single commit from one branch to another?]
+\cmd{git cherry-pick <commit-id>}. It creates a new commit on the current
+branch with the same changes but a different commit ID.
+\end{interview}
+
+\begin{interview}[How do you resolve a merge conflict?]
+Open the conflicted file, choose the final content, delete the
+\cmd{<<<<<<<}, \cmd{=======} and \cmd{>>>>>>>} markers, save,
+\cmd{git add} the file and commit. And talk to whoever wrote the other
+version --- Git cannot decide whose logic is correct.
+\end{interview}
+
+\begin{interview}[Can Git track an empty folder?]
+No. Git tracks files, not directories. Put a \cmd{.gitkeep} placeholder file
+inside if the directory must exist.
+\end{interview}
+
+\begin{interview}[Where are commits stored?]
+In the \cmd{objects} directory inside the hidden \cmd{.git} folder, as
+compressed objects addressed by their SHA-1 hashes.
+\end{interview}
+
+\begin{interview}[What is \texttt{origin}?]
+The default name given to the remote repository --- an alias for its URL. It
+carries no special power; it is a naming convention.
+\end{interview}
+
+\begin{interview}[What is a detached HEAD and how do you recover from it?]
+HEAD pointing directly at a commit rather than at a branch. Commits made
+there belong to no branch. Recover with \cmd{git switch -c <new-branch>} to
+keep the work, or \cmd{git switch main} to abandon it.
+\end{interview}
+
+\begin{interview}[You accidentally deleted a local branch that had commits. Can you get it back?]
+Usually yes --- \cmd{git reflog} lists recent HEAD positions; find the
+commit and run \cmd{git branch <name> <commit-id>}.
+\end{interview}
+
+\begin{interview}[How do you see the last week's commits by a specific author, mentioning ``bug fix''?]
+\begin{lstlisting}
+git log --since="1 week ago" --author="Jatin" --grep="bug fix"
+\end{lstlisting}
+\end{interview}
+
+%=====================================================================
+\chapter{Command Cheat Sheet}
+
+\section{Setup}
+\begin{lstlisting}
+git --version
+git config --global user.name  "Your Name"
+git config --global user.email "you@example.com"
+git config --list
+\end{lstlisting}
+
+\section{Create / clone}
+\begin{lstlisting}
+git init
+git init --initial-branch=main
+git clone <url>
+rm -rf .git/                       # delete a local repository
+\end{lstlisting}
+
+\section{Everyday cycle}
+\begin{lstlisting}
+git status                 git status -s          git status -v
+git add <file>             git add .              git add -u
+git rm --cached <file>     git restore --staged <file>
+git commit -m "msg"        git commit -am "msg"
+git commit --amend --no-edit
+git commit --allow-empty -m "Trigger CI"
+git diff                   git diff --staged      git show <id>
+\end{lstlisting}
+
+\section{History}
+\begin{lstlisting}
+git log                    git log --oneline      git log -n 5
+git log -p                 git log --stat
+git log --pretty=fuller
+git log --pretty=format:"%h %s %an %ae"
+git log --since="1 week ago" --until="2024-05-30"
+git log --author="Name"    git log --grep="hot fix"
+git log --oneline --graph --decorate --all
+\end{lstlisting}
+
+\section{Branching}
+\begin{lstlisting}
+git branch                 git branch -r          git branch -a
+git branch <name>          git branch -d <name>   git branch -D <name>
+git checkout <name>        git switch <name>
+git checkout -b <name>     git switch -c <name>
+\end{lstlisting}
+
+\section{Merging and integrating}
+\begin{lstlisting}
+git merge <branch>         git merge --no-ff <branch>
+git merge --abort
+git cherry-pick <id>
+git rebase <branch>        git rebase -i HEAD~4
+git rebase --continue      git rebase --abort
+\end{lstlisting}
+
+\section{Undoing}
+\begin{lstlisting}
+git reset --soft  <id>     # commits undone, changes -> staging area
+git reset --mixed <id>     # commits undone, changes -> working directory (default)
+git reset --hard  <id>     # commits and changes DESTROYED
+git revert <id>            # safe: new commit that undoes an old one
+git restore <file>         git clean -n           git clean -fd
+git reflog                 # the safety net
+\end{lstlisting}
+
+\section{Stashing}
+\begin{lstlisting}
+git stash                  git stash -u           git stash list
+git stash apply stash@{0}  git stash pop
+git stash drop stash@{0}   git stash clear
+\end{lstlisting}
+
+\section{Remotes}
+\begin{lstlisting}
+git remote add origin <url>        git remote -v
+git push -u origin <branch>        git push
+git push origin --delete <branch>
+git fetch                          git fetch --prune
+git pull                           git pull --rebase
+git branch -vv
+\end{lstlisting}
+
+\section{Tags}
+\begin{lstlisting}
+git tag -a v1.0.0 -m "Release 1.0.0"
+git push origin --tags
+\end{lstlisting}
+
+%=====================================================================
+\chapter{Glossary}
+
+\begin{longtable}{@{}p{4cm}p{11.5cm}@{}}
+\toprule
+\textbf{Term} & \textbf{Meaning} \\
+\midrule
+\endhead
+Repository & A project tracked by Git; physically the \cmd{.git} folder. \\
+Working directory & Your actual files on disk. Also called the non-staging area or working tree. \\
+Staging area & The index; where changes are assembled before committing. \\
+Commit & An immutable snapshot with author, date, message and parent. \\
+Commit ID / hash & 40-character SHA-1 identifying a commit. \\
+SHA-1 & Secure Hashing Algorithm 1 --- produces the commit ID. \\
+HEAD & Pointer to the latest commit on the current branch. \\
+Branch & A movable pointer to a commit; gives isolation. \\
+Default branch & \cmd{master} or \cmd{main}; the branch created by the first commit. \\
+Protected branch & A branch the server forbids direct pushes to. \\
+Tracked file & A file Git is versioning (it has been committed at least once). \\
+Untracked file & A file Git has never seen; shown in red; unrecoverable if deleted. \\
+Fast-forward merge & Merge where the pointer just slides forward; no merge commit. \\
+Three-way merge & Merge where both branches advanced; creates a merge commit. \\
+Merge conflict & Two branches changed the same lines; Git needs a human decision. \\
+Remote & A named URL of a hosted copy of the repository (usually \cmd{origin}). \\
+Remote-tracking branch & Local read-only bookmark of a remote branch, e.g.\ \cmd{origin/main}. \\
+Upstream & The remote branch a local branch is linked to; also the original repo of a fork. \\
+Fork & A server-side copy of someone else's repository into your account. \\
+Pull Request / MR & A reviewable proposal to merge one branch into another. \\
+Rebase & Replaying commits onto a new base to produce linear history. \\
+Cherry-pick & Copying one commit onto another branch as a new commit. \\
+Stash & A temporary shelf for uncommitted changes. \\
+Reflog & Log of every HEAD movement; the recovery mechanism. \\
+Tag & A permanent name pinned to one commit, used for releases. \\
+\cmd{.gitignore} & File listing patterns Git must never track. \\
+\bottomrule
+\end{longtable}
+
+%=====================================================================
+\chapter*{Final Checklist}
+\addcontentsline{toc}{chapter}{Final Checklist}
+
+If you can do all of the following without looking anything up, you are
+ready for both the job and the interview:
+
+\begin{enumerate}\itemsep3pt
+  \item Explain the four areas and trace a file through all four states.
+  \item Configure identity, initialise a repository, and name the default
+        branch.
+  \item Stage, unstage, commit, amend, and create an empty commit --- and
+        explain when \cmd{git commit -a} does \emph{not} work.
+  \item Read \cmd{git log} output and identify HEAD, local branches and
+        remote-tracking branches on a single line.
+  \item Write a \cmd{.gitignore} and explain why auto-generated files are
+        excluded --- and why it does not affect already-tracked files.
+  \item Create, switch, merge and delete branches; explain fast-forward vs.
+        three-way merge.
+  \item Produce a merge conflict deliberately and resolve it.
+  \item Choose correctly between \cmd{reset}, \cmd{revert} and
+        \cmd{cherry-pick}, and justify the choice.
+  \item Connect a local repository to a remote, push a new branch with
+        \cmd{-u}, and clone an existing project.
+  \item Explain \cmd{fetch} vs. \cmd{pull} precisely, and use fetch to avoid
+        a conflict.
+  \item Fork a repository, add an \cmd{upstream} remote, and raise a pull
+        request.
+  \item Recover a commit you thought you had destroyed, using
+        \cmd{git reflog}.
+\end{enumerate}
+
+\vspace{1cm}
+\begin{center}
+\textit{Watching videos never made anyone good at Git.}\\
+\textit{Type every command yourself, at least once.}
+\end{center}
+
+\end{document}
